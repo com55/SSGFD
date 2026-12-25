@@ -42,7 +42,6 @@ def apply_bspatch(base: bytes, patch: bytes) -> bytes:
         if (
             add < 0
             or copy < 0
-            or add + copy == 0
             or len(output) + add + copy > target_len
         ):
             raise ValueError("Invalid BSDIFF40 control tuple")

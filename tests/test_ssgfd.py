@@ -113,6 +113,25 @@ def test_bspatch_and_bad_patch():
         apply_bspatch(b"old", b"bad")
 
 
+def test_bspatch_accepts_seek_only_control_tuple():
+    # bsdiff emits (0, 0, seek) tuples; official game patches contain them.
+    def pack(*numbers):
+        return b"".join(
+            (abs(n) | (1 << 63 if n < 0 else 0)).to_bytes(8, "little") for n in numbers
+        )
+
+    control = bz2.compress(pack(0, 0, 3, 3, 0, 0))
+    diff = bz2.compress(bytes(3))
+    patch = (
+        b"BSDIFF40"
+        + pack(len(control), len(diff), 3)
+        + control
+        + diff
+        + bz2.compress(b"")
+    )
+    assert apply_bspatch(b"oldnew", patch) == b"new"
+
+
 @pytest.mark.parametrize("platform,short", [("windows", "win"), ("android", "and")])
 def test_client_query_cache_and_delivery(tmp_path, platform, short):
     base = b"old bundle"
