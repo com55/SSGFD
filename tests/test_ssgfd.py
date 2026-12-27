@@ -174,6 +174,14 @@ def test_client_query_cache_and_delivery(tmp_path, platform, short):
     delivered = client.download_files(found, output_dir=tmp_path / "out")
     assert delivered.files[0].read_bytes() == final
     assert delivered.count == 1
+    assert delivered.files == [tmp_path / "out/a.unity3d"]
+    game_path = "Persistent_Store/AssetBundles/a.unity3d"
+    assert found[0].path == game_path
+    with_path = client.download_files(
+        found, output_dir=tmp_path / "game", with_path=True
+    )
+    assert with_path.files == [tmp_path / "game" / game_path]
+    assert with_path.files[0].read_bytes() == final
 
 
 def test_latest_known_fallback_and_zero_delivery(tmp_path):

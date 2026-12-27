@@ -40,6 +40,8 @@ result = client.download("char_2d_", platform="windows", output_dir="download")
 
 `query()` returns `FileInfo` records. `get_latest_files()` rechecks selected records against the newest readable catalog. `download_files(selected)` uses the supplied metadata snapshot. Pattern lists in `get_latest_files()` form a deduplicated union. Partial retrieval warns and returns completed paths; if current matches exist but none can be delivered, it raises `ResourceUnavailableError`.
 
+`FileInfo.path` is the bundle's place in the game's data folder, `Persistent_Store/AssetBundles/<name>` on both platforms. Pass `with_path=True` to `download()` or `download_files()` (`--with-path` in the CLI) to keep those folders in the output. The game's manifest has file names only, so this layout is fixed in SSGFD.
+
 The raw resource cache and completed bundle cache are separated by platform. Source resources and final bundles are checked against MD5 values before use. Reconstruction currently holds each selected bundle in memory, so very large bundles may need substantial RAM.
 
 ## Format references

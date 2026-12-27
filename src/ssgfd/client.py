@@ -382,7 +382,7 @@ class StellaSoraGameFilesDownloader:
         for item in selected:
             try:
                 source = self._materialize(item, self.data_dir / "download_cache")
-                relative = item.name if with_path else Path(item.name).name
+                relative = item.path if with_path else Path(item.name).name
                 destination = output_dir / relative
                 if not destination.resolve().is_relative_to(output_dir.resolve()):
                     raise ValueError("Output path escapes destination")

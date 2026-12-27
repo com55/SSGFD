@@ -30,6 +30,15 @@ class FileInfo:
     expected_hash: str
     recipe: tuple[Resource, ...]
 
+    @property
+    def path(self) -> str:
+        """Where the game keeps the bundle, relative to its data folder.
+
+        The manifest only has file names; the game itself puts every AssetBundle here,
+        on Windows and Android.
+        """
+        return f"Persistent_Store/AssetBundles/{self.name}"
+
 
 @dataclass(frozen=True)
 class CatalogStatus:

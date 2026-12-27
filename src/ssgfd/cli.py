@@ -37,7 +37,11 @@ def main(argv: list[str] | None = None) -> int:
             command.add_argument(
                 "-o", "--output-dir", type=Path, default=Path("download")
             )
-            command.add_argument("--with-path", action="store_true")
+            command.add_argument(
+                "--with-path",
+                action="store_true",
+                help="keep the game's folders (Persistent_Store/AssetBundles)",
+            )
             command.add_argument("--max-files", type=int, default=50)
         if name == "update":
             command.add_argument("--force", action="store_true")
@@ -51,7 +55,7 @@ def main(argv: list[str] | None = None) -> int:
     elif args.command == "query":
         files = client.query(args.pattern, args.platform, args.filter_method)
         if args.format == "json":
-            print(json.dumps([asdict(item) for item in files]))
+            print(json.dumps([asdict(item) | {"path": item.path} for item in files]))
         else:
             for item in files:
                 print(item.name)
